@@ -1,1 +1,4 @@
 .commandcode
+ai-agent/.env
+ai-agent/__pycache__
+ai-agent/.venv
