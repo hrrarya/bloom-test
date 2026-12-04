@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Bloom Intake Form
  * Description: New client intake form for Bloom Home Services. Saves enquiries and sends them to HubSpot.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Author: Previous Developer
  * text-domain: bloom-intake
  *
@@ -14,6 +14,7 @@
 // HubSpot settings
 $hubspot_token = get_option( 'bif_hubspot_token', '' );
 define( 'BLOOM_NOTIFY_EMAIL', get_option( 'bif_notify_email', '' ) );
+define( 'BLOOM_INTAKE_VERSION', '1.0.1' );
 
 
 /* -------------------------------------------------------------------------
@@ -54,7 +55,7 @@ function db_migration_task() {
 }
 
 function upgrade_tasks() {
-	if( version_compare( '1.0.0', '1.0.1' ) < 0 ) {
+	if( version_compare( '1.0.0', BLOOM_INTAKE_VERSION ) < 0 ) {
 		db_migration_task();
 	}
 }
@@ -66,9 +67,7 @@ add_action( 'plugins_loaded', 'upgrade_tasks' );
  * ---------------------------------------------------------------------- */
 
 function bloom_assets() {
-	wp_enqueue_script( 'jquery-cdn', 'https://code.jquery.com/jquery-1.12.4.min.js' );
-	wp_enqueue_style( 'bloom-intake', plugin_dir_url( __FILE__ ) . 'bloom-intake.css' );
-	// wp_enqueue_script( 'bloom-intake', plugin_dir_url( __FILE__ ) . 'bloom-intake.js' );
+	wp_register_style( 'bloom-intake', plugin_dir_url( __FILE__ ) . 'bloom-intake.css', array(), BLOOM_INTAKE_VERSION );
 }
 add_action( 'wp_enqueue_scripts', 'bloom_assets' );
 
@@ -78,8 +77,13 @@ add_action( 'wp_enqueue_scripts', 'bloom_assets' );
  * ---------------------------------------------------------------------- */
 
 function bloom_form() {
+	wp_enqueue_style( 'bloom-intake' );
 	if ( isset( $_GET['sent'] ) ) {
-		echo '<div class="bloom-success">Thanks ' . sanitize_text_field( $_GET['name'] ) . '! We will call you soon.</div>';
+		?>
+			<div class="bloom-success">
+				<?php _e( 'Thanks', 'bloom-intake' ) ?> <?php echo sanitize_text_field( $_GET['name'] ); ?>! <?php _e( 'We will call you soon.', 'bloom-intake' ) ?>
+			</div>
+		<?php
 	}
 
 	ob_start();

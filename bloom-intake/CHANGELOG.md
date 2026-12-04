@@ -5,3 +5,4 @@
 - Improvement: Make string translation compatible
 - Fixed: Form appears above the heading | replaced echo with output buffering
 - Fixed: Phone numbers look wrong | replaced phone column type int to varchar in db
+- Improvement: Remove unused jQuery cdn and used stylesheet when shortcode present in page
