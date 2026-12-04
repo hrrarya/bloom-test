@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="720" viewBox="0 0 960 720" role="img" aria-labelledby="title desc">
+<title id="title">A welcoming home surrounded by plants</title>
+<desc id="desc">A simple illustration of a warm home, garden and leafy plants.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e5eee4"/><stop offset="1" stop-color="#cbdccf"/></linearGradient>
+  <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffdf5"/><stop offset="1" stop-color="#f0eadb"/></linearGradient>
+</defs>
+<rect width="960" height="720" rx="36" fill="url(#bg)"/>
+<circle cx="770" cy="150" r="70" fill="#f6d98b" opacity=".9"/>
+<path d="M0 530 Q210 440 430 530 T960 510 V720 H0Z" fill="#9dbb9d"/>
+<path d="M155 390 480 150 805 390V630H155Z" fill="url(#wall)" stroke="#345b49" stroke-width="14" stroke-linejoin="round"/>
+<path d="M105 398 480 115 855 398" fill="none" stroke="#245b49" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="400" y="430" width="160" height="200" rx="10" fill="#b9cdbb" stroke="#345b49" stroke-width="12"/>
+<circle cx="535" cy="535" r="7" fill="#345b49"/>
+<rect x="225" y="430" width="125" height="115" rx="8" fill="#b7d4d5" stroke="#345b49" stroke-width="12"/>
+<path d="M287 430V545M225 487H350" stroke="#345b49" stroke-width="9"/>
+<path d="M115 625 Q150 520 205 565 Q230 490 270 555 Q315 520 330 625Z" fill="#477b5b"/>
+<path d="M670 635 Q690 520 740 555 Q775 470 820 555 Q860 510 885 635Z" fill="#477b5b"/>
+<g fill="#2f694b">
+  <ellipse cx="130" cy="490" rx="25" ry="58" transform="rotate(-35 130 490)"/>
+  <ellipse cx="190" cy="470" rx="25" ry="60" transform="rotate(25 190 470)"/>
+  <ellipse cx="760" cy="475" rx="25" ry="62" transform="rotate(-25 760 475)"/>
+  <ellipse cx="830" cy="475" rx="25" ry="62" transform="rotate(28 830 475)"/>
+</g>
+<g fill="#e8f0df"><circle cx="95" cy="615" r="9"/><circle cx="350" cy="650" r="8"/><circle cx="640" cy="655" r="9"/><circle cx="900" cy="610" r="8"/></g>
+</svg>
