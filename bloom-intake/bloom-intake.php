@@ -88,7 +88,8 @@ add_action( 'wp_enqueue_scripts', 'bloom_assets' );
 
 function bloom_form() {
 	wp_enqueue_style( 'bloom-intake' );
-	if ( isset( $_GET['sent'] ) ) {
+	$sent_nonce = isset( $_GET['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ) : '';
+	if ( isset( $_GET['sent'] ) && wp_verify_nonce( $sent_nonce, 'bloom_intake_sent' ) ) {
 		$name = isset( $_GET['name'] ) ? sanitize_text_field( wp_unslash( $_GET['name'] ) ) : '';
 		?>
 			<div class="bloom-success">
@@ -100,6 +101,7 @@ function bloom_form() {
 	ob_start();
 	?>
 	<form method="post" class="bloom-form">
+		<?php wp_nonce_field( 'bloom_intake_submit' ); ?>
 		<label><?php esc_html_e( 'Full name', 'bloom-intake' ); ?></label>
 		<input type="text" name="name">
 
@@ -155,6 +157,10 @@ function handle_form() {
 		return;
 	}
 
+	if ( ! isset( $_POST['_wpnonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ) ), 'bloom_intake_submit' ) ) {
+		return;
+	}
+
 	$table = $wpdb->prefix . 'bloom_enquiries';
 
 	$data = array(
@@ -180,8 +186,9 @@ function handle_form() {
 	wp_safe_redirect(
 		add_query_arg(
 			array(
-				'sent' => 1,
-				'name' => $data['name'],
+				'sent'     => 1,
+				'name'     => $data['name'],
+				'_wpnonce' => wp_create_nonce( 'bloom_intake_sent' ),
 			),
 			esc_url_raw( wp_get_referer() )
 		)
@@ -307,18 +314,23 @@ function bloom_admin_page() {
 	global $wpdb;
 	$table = $wpdb->prefix . 'bloom_enquiries';
 
-	$search = isset( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : '';
-	$rows   = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i WHERE name LIKE %s ORDER BY id DESC', $table, '%' . $wpdb->esc_like( $search ) . '%' ) );
+	$search       = '';
+	$search_nonce = isset( $_GET['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ) : '';
+	if ( isset( $_GET['s'] ) && wp_verify_nonce( $search_nonce, 'bloom_enquiries_search' ) ) {
+		$search = sanitize_text_field( wp_unslash( $_GET['s'] ) );
+	}
+	$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i WHERE name LIKE %s ORDER BY id DESC', $table, '%' . $wpdb->esc_like( $search ) . '%' ) );
 
 	?>
 	<div class="wrap">
 		<h1><?php echo esc_html__( 'Enquiries', 'bloom-intake' ); ?></h1>
-		<form>
+		<form method="get">
+			<?php wp_nonce_field( 'bloom_enquiries_search' ); ?>
 			<input type="hidden" name="page" value="bloom-enquiries">
 			<input name="s" value="<?php echo esc_attr( $search ); ?>">
 			<button><?php echo esc_html__( 'Search', 'bloom-intake' ); ?></button>
 		</form>
-		<a href="<?php echo esc_url( home_url( '?bloom_export=1' ) ); ?>"><?php echo esc_html__( 'Export CSV', 'bloom-intake' ); ?></a>
+		<a href="<?php echo esc_url( wp_nonce_url( home_url( '?bloom_export=1' ), 'bloom_export_csv' ) ); ?>"><?php echo esc_html__( 'Export CSV', 'bloom-intake' ); ?></a>
 		<table class="widefat">
 			<tr>
 				<th><?php echo esc_html__( 'Name', 'bloom-intake' ); ?></th>
@@ -351,6 +363,9 @@ function bloom_export() {
 	if ( ! isset( $_GET['bloom_export'] ) ) {
 		return;
 	}
+
+	check_admin_referer( 'bloom_export_csv' );
+
 	global $wpdb;
 	$rows = $wpdb->get_results( "SELECT * FROM {$wpdb->prefix}bloom_enquiries", ARRAY_A );
 

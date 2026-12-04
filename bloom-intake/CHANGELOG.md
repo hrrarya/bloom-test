@@ -10,3 +10,4 @@
 - Improvement: Two step data saveing process, retry unset enquiries using wp cron. 
 - Fixed: PHPCS issues | regarding sanitization user input, output escaping
 - Fixed: PHPCS issues | replace raw mysql query with prepared query
+- Fixed: Nonce verification in form and client action.
