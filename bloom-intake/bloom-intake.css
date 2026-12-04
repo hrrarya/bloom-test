@@ -1,3 +1,7 @@
 .bloom-form label { display:block; margin-top:12px; font-weight:600; }
 .bloom-form input[type=text], .bloom-form select { width:100%; padding:8px; }
 .bloom-success { background:#e6f4ea; padding:12px; margin-bottom:16px; }
+.bloom-message { margin-top:12px; padding:12px; display:none; }
+.bloom-message--success { display:block; background:#e6f4ea; }
+.bloom-message--error { display:block; background:#fbeaea; }
+.bloom-form input[type=submit][disabled] { opacity:0.6; cursor:wait; }

@@ -78,6 +78,14 @@ add_action( 'plugins_loaded', 'upgrade_tasks' );
 function bloom_assets() {
 	wp_register_style( 'bloom-intake', plugin_dir_url( __FILE__ ) . 'bloom-intake.css', array(), BLOOM_INTAKE_VERSION );
 	wp_register_script( 'bloom-intake', plugin_dir_url( __FILE__ ) . 'bloom-intake.js', array(), BLOOM_INTAKE_VERSION, true );
+	wp_localize_script(
+		'bloom-intake',
+		'bloomIntake',
+		array(
+			'ajaxUrl'      => admin_url( 'admin-ajax.php' ),
+			'errorMessage' => __( 'Sorry, something went wrong. Please try again.', 'bloom-intake' ),
+		)
+	);
 }
 add_action( 'wp_enqueue_scripts', 'bloom_assets' );
 
@@ -102,7 +110,7 @@ function bloom_form() {
 
 	ob_start();
 	?>
-	<form method="post" class="bloom-form">
+	<form method="post" class="bloom-form" id="bloom-intake-form">
 		<?php wp_nonce_field( 'bloom_intake_submit' ); ?>
 		<label><?php esc_html_e( 'Full name', 'bloom-intake' ); ?></label>
 		<input type="text" name="name">
@@ -142,6 +150,7 @@ function bloom_form() {
 
 		<input type="submit" name="bloom_submit" value="<?php esc_html_e( 'Send', 'bloom-intake' ); ?>">
 	</form>
+	<div class="bloom-message" id="bloom-form-message" role="status" aria-live="polite"></div>
 	<?php
 	return ob_get_clean();
 }
@@ -149,24 +158,12 @@ add_shortcode( 'bloom_intake', 'bloom_form' );
 
 
 /*
--------------------------------------------------------------------------
- * Handle submission
- * ---------------------------------------------------------------------- */
+ -------------------------------------------------------------------------
+  * Handle submission
+  * ---------------------------------------------------------------------- */
 
-function handle_form() {
-	global $wpdb;
-
-	if ( ! isset( $_POST['bloom_submit'] ) ) {
-		return;
-	}
-
-	if ( ! isset( $_POST['_wpnonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ) ), 'bloom_intake_submit' ) ) {
-		return;
-	}
-
-	$table = $wpdb->prefix . 'bloom_enquiries';
-
-	$data = array(
+function bloom_get_enquiry_data() {
+	return array(
 		'name'           => isset( $_POST['name'] ) ? sanitize_text_field( wp_unslash( $_POST['name'] ) ) : '',
 		'email'          => isset( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '',
 		'phone'          => isset( $_POST['phone'] ) ? sanitize_text_field( wp_unslash( $_POST['phone'] ) ) : '',
@@ -180,15 +177,44 @@ function handle_form() {
 		'call_time'      => isset( $_POST['call_time'] ) ? sanitize_text_field( wp_unslash( $_POST['call_time'] ) ) : '',
 		'crm_synced'     => 0,
 	);
+}
 
-	$wpdb->insert( $table, $data );
-	$enquiry_id = $wpdb->insert_id;
+function bloom_insert_enquiry( $data ) {
+	global $wpdb;
 
-	// Sync to HubSpot asynchronously
+	$table = $wpdb->prefix . 'bloom_enquiries';
+
+	$inserted = $wpdb->insert( $table, $data );
+	if ( ! $inserted ) {
+		return 0;
+	}
+
+	$enquiry_id = (int) $wpdb->insert_id;
+
+	// Sync to HubSpot
 	wp_schedule_single_event( time() + MINUTE_IN_SECONDS, 'bloom_crm_sync_single', array( $enquiry_id ) );
 
-	// Notify the team
+	// Notify the team (best effort)
 	wp_mail( BLOOM_NOTIFY_EMAIL, 'New enquiry', 'New enquiry from ' . $data['name'] );
+
+	return $enquiry_id;
+}
+
+function handle_form() {
+	if ( ! isset( $_POST['bloom_submit'] ) ) {
+		return;
+	}
+
+	if ( ! isset( $_POST['_wpnonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ) ), 'bloom_intake_submit' ) ) {
+		return;
+	}
+
+	$data = bloom_get_enquiry_data();
+
+	$enquiry_id = bloom_insert_enquiry( $data );
+	if ( ! $enquiry_id ) {
+		return;
+	}
 
 	wp_safe_redirect(
 		add_query_arg(
@@ -203,6 +229,45 @@ function handle_form() {
 	exit;
 }
 add_action( 'init', 'handle_form' );
+
+
+/*
+ -------------------------------------------------------------------------
+  * AJAX submission
+  * ---------------------------------------------------------------------- */
+
+function bloom_ajax_handler() {
+	if ( ! isset( $_POST['_wpnonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ) ), 'bloom_intake_submit' ) ) {
+		wp_send_json_error(
+			array( 'message' => __( 'Your session has expired. Please reload the page and try again.', 'bloom-intake' ) ),
+			403
+		);
+	}
+
+	$data = bloom_get_enquiry_data();
+
+	if ( '' === $data['name'] || '' === $data['email'] ) {
+		wp_send_json_error( array( 'message' => __( 'Please provide your name and a valid email address.', 'bloom-intake' ) ) );
+	}
+
+	$enquiry_id = bloom_insert_enquiry( $data );
+
+	if ( ! $enquiry_id ) {
+		wp_send_json_error( array( 'message' => __( 'Sorry, we could not save your enquiry. Please try again.', 'bloom-intake' ) ) );
+	}
+
+	wp_send_json_success(
+		array(
+			'message' => sprintf(
+				/* translators: %s: customer name */
+				__( 'Thanks %s! We will call you soon.', 'bloom-intake' ),
+				$data['name']
+			),
+		)
+	);
+}
+add_action( 'wp_ajax_bloom_intake_submit', 'bloom_ajax_handler' );
+add_action( 'wp_ajax_nopriv_bloom_intake_submit', 'bloom_ajax_handler' );
 
 
 /*

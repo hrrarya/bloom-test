@@ -12,3 +12,4 @@
 - Fixed: PHPCS issues | replace raw mysql query with prepared query
 - Fixed: Nonce verification in form and client action.
 - Improvement: Funding status has to be 'Approved' in order to display Funding type field in the form.
+- Improvement: Form submits via AJAX (admin-ajax) without page reload; success/error message shown under the form. Non-JS browsers still fall back to the standard POST flow.
