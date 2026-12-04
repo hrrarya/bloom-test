@@ -28,7 +28,7 @@ function create_table() {
 		id mediumint(9) NOT NULL AUTO_INCREMENT,
 		name varchar(100) NOT NULL,
 		email varchar(100) NOT NULL,
-		phone int(11) NOT NULL,
+		phone varchar(30) NOT NULL,
 		postcode varchar(10),
 		funding_status varchar(50),
 		funding_type varchar(50),
@@ -41,6 +41,24 @@ function create_table() {
 	dbDelta( $sql );
 }
 add_action( 'init', 'create_table' );
+
+function db_migration_task() {
+	global $wpdb;
+	$table = $wpdb->prefix . 'bloom_enquiries';
+
+	$col = $wpdb->get_row( "SHOW COLUMNS FROM $table LIKE 'phone'" );
+
+	if ( $col && false !== strpos( strtolower( $col->Type ), 'int' ) ) {
+		$wpdb->query( "ALTER TABLE $table MODIFY phone varchar(30) NOT NULL" );
+	}
+}
+
+function upgrade_tasks() {
+	if( version_compare( '1.0.0', '1.0.1' ) < 0 ) {
+		db_migration_task();
+	}
+}
+add_action( 'plugins_loaded', 'upgrade_tasks' );
 
 
 /* -------------------------------------------------------------------------
