@@ -49,16 +49,16 @@ function db_migration_task() {
 	global $wpdb;
 	$table = $wpdb->prefix . 'bloom_enquiries';
 
-	$col = $wpdb->get_row( "SHOW COLUMNS FROM $table LIKE 'phone'" );
+	$col = $wpdb->get_row( $wpdb->prepare( 'SHOW COLUMNS FROM %i LIKE %s', $table, 'phone' ) );
 
 	if ( $col && false !== strpos( strtolower( $col->Type ), 'int' ) ) {
-		$wpdb->query( "ALTER TABLE $table MODIFY phone varchar(30) NOT NULL" );
+		$wpdb->query( $wpdb->prepare( 'ALTER TABLE %i MODIFY phone varchar(30) NOT NULL', $table ) );
 	}
 
-	$col = $wpdb->get_row( "SHOW COLUMNS FROM $table LIKE 'crm_synced'" );
+	$col = $wpdb->get_row( $wpdb->prepare( 'SHOW COLUMNS FROM %i LIKE %s', $table, 'crm_synced' ) );
 
 	if ( ! $col ) {
-		$wpdb->query( "ALTER TABLE $table ADD COLUMN crm_synced tinyint(1) NOT NULL DEFAULT 0 AFTER call_time" );
+		$wpdb->query( $wpdb->prepare( 'ALTER TABLE %i ADD COLUMN crm_synced tinyint(1) NOT NULL DEFAULT 0 AFTER call_time', $table ) );
 	}
 }
 
@@ -89,9 +89,10 @@ add_action( 'wp_enqueue_scripts', 'bloom_assets' );
 function bloom_form() {
 	wp_enqueue_style( 'bloom-intake' );
 	if ( isset( $_GET['sent'] ) ) {
+		$name = isset( $_GET['name'] ) ? sanitize_text_field( wp_unslash( $_GET['name'] ) ) : '';
 		?>
 			<div class="bloom-success">
-				<?php _e( 'Thanks', 'bloom-intake' ); ?> <?php echo sanitize_text_field( $_GET['name'] ); ?>! <?php _e( 'We will call you soon.', 'bloom-intake' ); ?>
+				<?php esc_attr_e( 'Thanks', 'bloom-intake' ); ?> <?php esc_attr_e( $name ); ?>! <?php esc_attr_e( 'We will call you soon.', 'bloom-intake' ); ?>
 			</div>
 		<?php
 	}
@@ -99,42 +100,42 @@ function bloom_form() {
 	ob_start();
 	?>
 	<form method="post" class="bloom-form">
-		<label><?php _e( 'Full name', 'bloom-intake' ); ?></label>
+		<label><?php esc_html_e( 'Full name', 'bloom-intake' ); ?></label>
 		<input type="text" name="name">
 
-		<label><?php _e( 'Email', 'bloom-intake' ); ?></label>
+		<label><?php esc_html_e( 'Email', 'bloom-intake' ); ?></label>
 		<input type="text" name="email">
 
-		<label><?php _e( 'Phone', 'bloom-intake' ); ?></label>
+		<label><?php esc_html_e( 'Phone', 'bloom-intake' ); ?></label>
 		<input type="text" name="phone">
 
-		<label><?php _e( 'Postcode', 'bloom-intake' ); ?></label>
+		<label><?php esc_html_e( 'Postcode', 'bloom-intake' ); ?></label>
 		<input type="text" name="postcode">
 
-		<label><?php _e( 'Funding status', 'bloom-intake' ); ?></label>
+		<label><?php esc_html_e( 'Funding status', 'bloom-intake' ); ?></label>
 		<select name="funding_status">
-			<option><?php _e( 'Not yet assessed', 'bloom-intake' ); ?></option>
-			<option><?php _e( 'Assessment booked', 'bloom-intake' ); ?></option>
-			<option><?php _e( 'Approved', 'bloom-intake' ); ?></option>
+			<option><?php esc_html_e( 'Not yet assessed', 'bloom-intake' ); ?></option>
+			<option><?php esc_html_e( 'Assessment booked', 'bloom-intake' ); ?></option>
+			<option><?php esc_html_e( 'Approved', 'bloom-intake' ); ?></option>
 		</select>
 
 		<!-- TODO: funding type should only show when status = Approved -->
-		<label><?php _e( 'Funding type', 'bloom-intake' ); ?></label>
+		<label><?php esc_html_e( 'Funding type', 'bloom-intake' ); ?></label>
 		<select name="funding_type">
-			<option><?php _e( 'Support at Home', 'bloom-intake' ); ?></option>
-			<option><?php _e( 'Private', 'bloom-intake' ); ?></option>
-			<option><?php _e( 'Other', 'bloom-intake' ); ?></option>
+			<option><?php esc_html_e( 'Support at Home', 'bloom-intake' ); ?></option>
+			<option><?php esc_html_e( 'Private', 'bloom-intake' ); ?></option>
+			<option><?php esc_html_e( 'Other', 'bloom-intake' ); ?></option>
 		</select>
 
-		<label><?php _e( 'Best time to call', 'bloom-intake' ); ?></label>
+		<label><?php esc_html_e( 'Best time to call', 'bloom-intake' ); ?></label>
 		<select name="call_time">
-			<option><?php _e( 'Morning', 'bloom-intake' ); ?></option>
-			<option><?php _e( 'Afternoon', 'bloom-intake' ); ?></option>
+			<option><?php esc_html_e( 'Morning', 'bloom-intake' ); ?></option>
+			<option><?php esc_html_e( 'Afternoon', 'bloom-intake' ); ?></option>
 		</select>
 
-		<input type="checkbox" name="consent"> <?php _e( 'I agree to be contacted', 'bloom-intake' ); ?>
+		<input type="checkbox" name="consent"> <?php esc_html_e( 'I agree to be contacted', 'bloom-intake' ); ?>
 
-		<input type="submit" name="bloom_submit" value="<?php _e( 'Send', 'bloom-intake' ); ?>">
+		<input type="submit" name="bloom_submit" value="<?php esc_html_e( 'Send', 'bloom-intake' ); ?>">
 	</form>
 	<?php
 	return ob_get_clean();
@@ -157,13 +158,13 @@ function handle_form() {
 	$table = $wpdb->prefix . 'bloom_enquiries';
 
 	$data = array(
-		'name'           => sanitize_text_field( wp_unslash( $_POST['name'] ) ),
-		'email'          => sanitize_email( wp_unslash( $_POST['email'] ) ),
-		'phone'          => sanitize_text_field( wp_unslash( $_POST['phone'] ) ),
-		'postcode'       => sanitize_text_field( wp_unslash( $_POST['postcode'] ) ),
-		'funding_status' => sanitize_text_field( wp_unslash( $_POST['funding_status'] ) ),
-		'funding_type'   => sanitize_text_field( wp_unslash( $_POST['funding_type'] ) ),
-		'call_time'      => sanitize_text_field( wp_unslash( $_POST['call_time'] ) ),
+		'name'           => isset( $_POST['name'] ) ? sanitize_text_field( wp_unslash( $_POST['name'] ) ) : '',
+		'email'          => isset( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '',
+		'phone'          => isset( $_POST['phone'] ) ? sanitize_text_field( wp_unslash( $_POST['phone'] ) ) : '',
+		'postcode'       => isset( $_POST['postcode'] ) ? sanitize_text_field( wp_unslash( $_POST['postcode'] ) ) : '',
+		'funding_status' => isset( $_POST['funding_status'] ) ? sanitize_text_field( wp_unslash( $_POST['funding_status'] ) ) : '',
+		'funding_type'   => isset( $_POST['funding_type'] ) ? sanitize_text_field( wp_unslash( $_POST['funding_type'] ) ) : '',
+		'call_time'      => isset( $_POST['call_time'] ) ? sanitize_text_field( wp_unslash( $_POST['call_time'] ) ) : '',
 		'crm_synced'     => 0,
 	);
 
@@ -206,7 +207,7 @@ function bloom_sync_enquiry_to_hubspot( $enquiry_id ) {
 	global $wpdb, $hubspot_token;
 	$table = $wpdb->prefix . 'bloom_enquiries';
 
-	$row = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM $table WHERE id = %d AND crm_synced = 0", $enquiry_id ) );
+	$row = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE id = %d AND crm_synced = 0', $table, $enquiry_id ) );
 
 	if ( ! $row ) {
 		return;
@@ -220,7 +221,7 @@ function bloom_sync_enquiry_to_hubspot( $enquiry_id ) {
 				'Authorization' => 'Bearer ' . $hubspot_token,
 				'Content-Type'  => 'application/json',
 			),
-			'body'    => json_encode(
+			'body'    => wp_json_encode(
 				array(
 					'properties' => array(
 						'email'     => $row->email,
@@ -236,7 +237,7 @@ function bloom_sync_enquiry_to_hubspot( $enquiry_id ) {
 		$wpdb->update( $table, array( 'crm_synced' => 1 ), array( 'id' => $enquiry_id ) );
 	} else {
 		// Sync failed
-		error_log( 'Bloom Intake: HubSpot sync failed for enquiry #' . $enquiry_id . ' — ' . wp_remote_retrieve_body( $response ) );
+		error_log( 'Bloom Intake: HubSpot sync failed for enquiry #' . $enquiry_id . ' — ' . wp_remote_retrieve_body( $response ) ); // phpcs:ignore -- We want to log this for debugging purposes
 	}
 }
 add_action( 'bloom_crm_sync_single', 'bloom_sync_enquiry_to_hubspot', 10, 1 );
@@ -245,7 +246,7 @@ function bloom_retry_pending_sync() {
 	global $wpdb;
 	$table = $wpdb->prefix . 'bloom_enquiries';
 
-	$ids = $wpdb->get_col( "SELECT id FROM $table WHERE crm_synced = 0 ORDER BY id ASC LIMIT 50" );
+	$ids = $wpdb->get_col( $wpdb->prepare( 'SELECT id FROM %i WHERE crm_synced = 0 ORDER BY id ASC LIMIT 50', $table ) );
 
 	foreach ( $ids as $id ) {
 		bloom_sync_enquiry_to_hubspot( (int) $id );
@@ -269,27 +270,34 @@ function bloom_settings_page() {
 	if ( isset( $_POST['bloom_settings_submit'] ) ) {
 		check_admin_referer( 'bloom_settings_save' );
 
-		update_option( 'bif_hubspot_token', sanitize_text_field( wp_unslash( $_POST['bif_hubspot_token'] ) ) );
-		update_option( 'bif_notify_email', sanitize_email( wp_unslash( $_POST['bif_notify_email'] ) ) );
+		$bif_hubspot_token = isset( $_POST['bif_hubspot_token'] ) ? sanitize_text_field( wp_unslash( $_POST['bif_hubspot_token'] ) ) : '';
+		$bif_notify_email  = isset( $_POST['bif_notify_email'] ) ? sanitize_email( wp_unslash( $_POST['bif_notify_email'] ) ) : '';
 
-		echo '<div class="notice notice-success is-dismissible"><p>Settings saved.</p></div>';
+		if ( ! empty( $bif_hubspot_token ) ) {
+			update_option( 'bif_hubspot_token', $bif_hubspot_token );
+		}
+		if ( ! empty( $bif_notify_email ) ) {
+			update_option( 'bif_notify_email', $bif_notify_email );
+		}
+
+		echo '<div class="notice notice-success is-dismissible"><p>' . esc_html_e( 'Settings saved.', 'bloom-intake' ) . '</p></div>';
 	}
 	?>
 	<div class="wrap">
-		<h1><?php echo __( 'Bloom Intake Settings', 'bloom-intake' ); ?></h1>
+		<h1><?php echo esc_html__( 'Bloom Intake Settings', 'bloom-intake' ); ?></h1>
 		<form method="post">
 			<?php wp_nonce_field( 'bloom_settings_save' ); ?>
 			<table class="form-table">
 				<tr>
-					<th scope="row"><label for="bif_hubspot_token"><?php echo __( 'HubSpot token', 'bloom-intake' ); ?></label></th>
+					<th scope="row"><label for="bif_hubspot_token"><?php echo esc_html__( 'HubSpot token', 'bloom-intake' ); ?></label></th>
 					<td><input type="password" id="bif_hubspot_token" name="bif_hubspot_token" class="regular-text" value="<?php echo esc_attr( get_option( 'bif_hubspot_token' ) ); ?>"></td>
 				</tr>
 				<tr>
-					<th scope="row"><label for="bif_notify_email"><?php echo __( 'Notification email', 'bloom-intake' ); ?></label></th>
+					<th scope="row"><label for="bif_notify_email"><?php echo esc_html__( 'Notification email', 'bloom-intake' ); ?></label></th>
 					<td><input type="email" id="bif_notify_email" name="bif_notify_email" class="regular-text" value="<?php echo esc_attr( get_option( 'bif_notify_email' ) ); ?>"></td>
 				</tr>
 			</table>
-			<?php submit_button( __( 'Save Settings', 'bloom-intake' ), 'primary', 'bloom_settings_submit' ); ?>
+			<?php submit_button( esc_html__( 'Save Settings', 'bloom-intake' ), 'primary', 'bloom_settings_submit' ); ?>
 		</form>
 	</div>
 	<?php
@@ -299,25 +307,25 @@ function bloom_admin_page() {
 	global $wpdb;
 	$table = $wpdb->prefix . 'bloom_enquiries';
 
-	$search = isset( $_GET['s'] ) ? $_GET['s'] : '';
-	$rows   = $wpdb->get_results( "SELECT * FROM $table WHERE name LIKE '%$search%' ORDER BY id DESC" );
+	$search = isset( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : '';
+	$rows   = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i WHERE name LIKE %s ORDER BY id DESC', $table, '%' . $wpdb->esc_like( $search ) . '%' ) );
 
 	?>
 	<div class="wrap">
-		<h1><?php echo __( 'Enquiries', 'bloom-intake' ); ?></h1>
+		<h1><?php echo esc_html__( 'Enquiries', 'bloom-intake' ); ?></h1>
 		<form>
 			<input type="hidden" name="page" value="bloom-enquiries">
 			<input name="s" value="<?php echo esc_attr( $search ); ?>">
-			<button><?php echo __( 'Search', 'bloom-intake' ); ?></button>
+			<button><?php echo esc_html__( 'Search', 'bloom-intake' ); ?></button>
 		</form>
-		<a href="<?php echo home_url( '?bloom_export=1' ); ?>"><?php echo __( 'Export CSV', 'bloom-intake' ); ?></a>
+		<a href="<?php echo esc_url( home_url( '?bloom_export=1' ) ); ?>"><?php echo esc_html__( 'Export CSV', 'bloom-intake' ); ?></a>
 		<table class="widefat">
 			<tr>
-				<th><?php echo __( 'Name', 'bloom-intake' ); ?></th>
-				<th><?php echo __( 'Email', 'bloom-intake' ); ?></th>
-				<th><?php echo __( 'Phone', 'bloom-intake' ); ?></th>
-				<th><?php echo __( 'Funding', 'bloom-intake' ); ?></th>
-				<th><?php echo __( 'Date', 'bloom-intake' ); ?></th>
+				<th><?php echo esc_html__( 'Name', 'bloom-intake' ); ?></th>
+				<th><?php echo esc_html__( 'Email', 'bloom-intake' ); ?></th>
+				<th><?php echo esc_html__( 'Phone', 'bloom-intake' ); ?></th>
+				<th><?php echo esc_html__( 'Funding', 'bloom-intake' ); ?></th>
+				<th><?php echo esc_html__( 'Date', 'bloom-intake' ); ?></th>
 			</tr>
 			<?php foreach ( $rows as $row ) : ?>
 				<tr>
