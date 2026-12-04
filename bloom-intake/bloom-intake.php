@@ -178,7 +178,7 @@ function handle_form() {
 	}
 
 	// Notify the team
-	mail( BLOOM_NOTIFY_EMAIL, 'New enquiry', 'New enquiry from ' . $_POST['name'] );
+	wp_mail( BLOOM_NOTIFY_EMAIL, 'New enquiry', 'New enquiry from ' . $_POST['name'] );
 
 	header( 'Location: ' . $_SERVER['HTTP_REFERER'] . '?sent=1&name=' . $_POST['name'] );
 	exit;
