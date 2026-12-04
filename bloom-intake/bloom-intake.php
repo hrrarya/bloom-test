@@ -97,6 +97,10 @@ if ( ! function_exists( 'bif_assets' ) ) {
 	function bif_assets() {
 		wp_register_style( 'bloom-intake', plugin_dir_url( __FILE__ ) . 'bloom-intake.css', array(), BLOOM_INTAKE_VERSION );
 		wp_register_script( 'bloom-intake', plugin_dir_url( __FILE__ ) . 'bloom-intake.js', array(), BLOOM_INTAKE_VERSION, true );
+
+		wp_set_script_translations('bloom-intake', 'bloom-intake', plugin_dir_path( __FILE__ ) . 'languages');
+
+
 		wp_localize_script(
 			'bloom-intake',
 			'bloomIntake',

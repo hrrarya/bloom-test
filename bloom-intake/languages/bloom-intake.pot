@@ -1,0 +1,179 @@
+# Copyright (C) 2026 Previous Developer
+# This file is distributed under the same license as the Bloom Intake Form plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: Bloom Intake Form 1.0.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/bloom-intake\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-04T14:25:45+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: bloom-intake\n"
+
+#. Plugin Name of the plugin
+#: bloom-intake.php
+msgid "Bloom Intake Form"
+msgstr ""
+
+#. Description of the plugin
+#: bloom-intake.php
+msgid "New client intake form for Bloom Home Services. Saves enquiries and sends them to HubSpot."
+msgstr ""
+
+#. Author of the plugin
+#: bloom-intake.php
+msgid "Previous Developer"
+msgstr ""
+
+#: bloom-intake.php:105
+msgid "Sorry, something went wrong. Please try again."
+msgstr ""
+
+#: bloom-intake.php:130
+msgid "Thanks"
+msgstr ""
+
+#: bloom-intake.php:130
+msgid "We will call you soon."
+msgstr ""
+
+#: bloom-intake.php:139
+msgid "Full name"
+msgstr ""
+
+#: bloom-intake.php:142
+#: bloom-intake.php:490
+msgid "Email"
+msgstr ""
+
+#: bloom-intake.php:145
+#: bloom-intake.php:491
+msgid "Phone"
+msgstr ""
+
+#: bloom-intake.php:148
+msgid "Postcode"
+msgstr ""
+
+#: bloom-intake.php:151
+msgid "Funding status"
+msgstr ""
+
+#: bloom-intake.php:153
+msgid "Not yet assessed"
+msgstr ""
+
+#: bloom-intake.php:154
+msgid "Assessment booked"
+msgstr ""
+
+#: bloom-intake.php:155
+msgid "Approved"
+msgstr ""
+
+#: bloom-intake.php:159
+msgid "Funding type"
+msgstr ""
+
+#: bloom-intake.php:161
+msgid "Support at Home"
+msgstr ""
+
+#: bloom-intake.php:162
+msgid "Private"
+msgstr ""
+
+#: bloom-intake.php:163
+msgid "Other"
+msgstr ""
+
+#: bloom-intake.php:167
+msgid "Best time to call"
+msgstr ""
+
+#: bloom-intake.php:169
+msgid "Morning"
+msgstr ""
+
+#: bloom-intake.php:170
+msgid "Afternoon"
+msgstr ""
+
+#: bloom-intake.php:173
+msgid "I agree to be contacted"
+msgstr ""
+
+#: bloom-intake.php:175
+msgid "Send"
+msgstr ""
+
+#: bloom-intake.php:291
+msgid "Your session has expired. Please reload the page and try again."
+msgstr ""
+
+#: bloom-intake.php:299
+msgid "Please provide your name and a valid email address."
+msgstr ""
+
+#: bloom-intake.php:305
+msgid "Sorry, we could not save your enquiry. Please try again."
+msgstr ""
+
+#. translators: %s: customer name
+#: bloom-intake.php:312
+#, php-format
+msgid "Thanks %s! We will call you soon."
+msgstr ""
+
+#: bloom-intake.php:414
+#: bloom-intake.php:479
+msgid "Enquiries"
+msgstr ""
+
+#: bloom-intake.php:415
+msgid "Settings"
+msgstr ""
+
+#: bloom-intake.php:438
+msgid "Settings saved."
+msgstr ""
+
+#: bloom-intake.php:442
+msgid "Bloom Intake Settings"
+msgstr ""
+
+#: bloom-intake.php:447
+msgid "HubSpot token"
+msgstr ""
+
+#: bloom-intake.php:451
+msgid "Notification email"
+msgstr ""
+
+#: bloom-intake.php:455
+msgid "Save Settings"
+msgstr ""
+
+#: bloom-intake.php:484
+msgid "Search"
+msgstr ""
+
+#: bloom-intake.php:486
+msgid "Export CSV"
+msgstr ""
+
+#: bloom-intake.php:489
+msgid "Name"
+msgstr ""
+
+#: bloom-intake.php:492
+msgid "Funding"
+msgstr ""
+
+#: bloom-intake.php:493
+msgid "Date"
+msgstr ""
