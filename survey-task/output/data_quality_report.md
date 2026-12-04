@@ -1,0 +1,169 @@
+# Data Quality Report
+
+## changed
+
+- `R1147` (client `C0147`) — support_partner: 'PRIYA NAIR' -> 'Priya Nair' (normalised)
+- `R1053` (client `C0053`) — support_partner: 'Ben Archer ' -> 'Ben Archer' (normalised)
+- `R1129` (client `C0129`) — support_partner: ' Grace Liu' -> 'Grace Liu' (normalised)
+- `R1143` (client `C0143`) — region: 'SOUTH' -> 'South' (normalised)
+- `R1112` (client `C0112`) — csat_score: '4.0' -> '4' (whole number)
+- `R1019` (client `C0019`) — region: 'north' -> 'North' (normalised)
+- `R1064` (client `C0064`) — support_partner: 'ben archer' -> 'Ben Archer' (normalised)
+
+## invalid value
+
+- `R1094` (client `C0094`) — nps_score: '11' is outside 0-10
+- `R1173` (client `C0173`) — nps_score: 'N/A' is outside 0-10
+- `R1079` (client `C0079`) — nps_score: missing on a completed survey
+
+## dropped
+
+- `R1027` (client `C0027`) — duplicate row: exact duplicate of an earlier row
+- `R1030` (client `C0030`) — duplicate row: exact duplicate of an earlier row
+- `R1172` (client `C0172`) — duplicate row: exact duplicate of an earlier row
+- `R1010` (client `C0010`) — duplicate row: exact duplicate of an earlier row
+- `R1028` (client `C0028`) — duplicate row: exact duplicate of an earlier row
+- `R1052` (client `C0052`) — superseded response: client C0052 responded more than once; kept R1176 (latest survey_sent_date)
+
+## excluded from SMS
+
+- `R1001` (client `C0001`) — eligibility: survey already completed
+- `R1003` (client `C0003`) — eligibility: survey already completed
+- `R1004` (client `C0004`) — eligibility: survey already completed; opted out (sms_opt_out='Y'); no valid AU mobile: invalid number '491576398'
+- `R1006` (client `C0006`) — eligibility: SMS sent 2026-11-27 (within 7 days)
+- `R1007` (client `C0007`) — eligibility: survey already completed
+- `R1008` (client `C0008`) — eligibility: SMS sent 2026-11-30 (within 7 days)
+- `R1010` (client `C0010`) — eligibility: survey already completed; no valid AU mobile: invalid number '491574632'
+- `R1011` (client `C0011`) — eligibility: survey already completed
+- `R1012` (client `C0012`) — eligibility: survey already completed
+- `R1013` (client `C0013`) — eligibility: survey already completed
+- `R1014` (client `C0014`) — eligibility: survey already completed
+- `R1015` (client `C0015`) — eligibility: survey already completed
+- `R1016` (client `C0016`) — eligibility: opted out (sms_opt_out='Y')
+- `R1017` (client `C0017`) — eligibility: survey already completed; no valid AU mobile: invalid number '491570313'
+- `R1018` (client `C0018`) — eligibility: survey already completed
+- `R1019` (client `C0019`) — eligibility: survey already completed
+- `R1177` (client `C0020`) — eligibility: survey already completed
+- `R1021` (client `C0021`) — eligibility: opted out (sms_opt_out='y')
+- `R1023` (client `C0023`) — eligibility: survey already completed
+- `R1024` (client `C0024`) — eligibility: survey already completed
+- `R1025` (client `C0025`) — eligibility: survey already completed; opted out (sms_opt_out='Y')
+- `R1026` (client `C0026`) — eligibility: survey already completed; opted out (sms_opt_out='Y'); no valid AU mobile: invalid number '491571491'
+- `R1027` (client `C0027`) — eligibility: survey already completed
+- `R1028` (client `C0028`) — eligibility: survey already completed
+- `R1030` (client `C0030`) — eligibility: survey already completed
+- `R1031` (client `C0031`) — eligibility: survey already completed
+- `R1032` (client `C0032`) — eligibility: survey already completed
+- `R1033` (client `C0033`) — eligibility: survey already completed
+- `R1035` (client `C0035`) — eligibility: survey already completed
+- `R1036` (client `C0036`) — eligibility: survey already completed; opted out (sms_opt_out='Y')
+- `R1037` (client `C0037`) — eligibility: survey already completed; no valid AU mobile: invalid number '491575789'
+- `R1038` (client `C0038`) — eligibility: SMS sent 2026-11-27 (within 7 days)
+- `R1039` (client `C0039`) — eligibility: SMS sent 2026-11-30 (within 7 days)
+- `R1040` (client `C0040`) — eligibility: survey already completed
+- `R1041` (client `C0041`) — eligibility: opted out (sms_opt_out='yes')
+- `R1042` (client `C0042`) — eligibility: survey already completed
+- `R1043` (client `C0043`) — eligibility: survey already completed
+- `R1044` (client `C0044`) — eligibility: survey already completed
+- `R1045` (client `C0045`) — eligibility: survey already completed
+- `R1046` (client `C0046`) — eligibility: opted out (sms_opt_out='1'); no valid AU mobile: invalid number '491570158'
+- `R1047` (client `C0047`) — eligibility: survey already completed
+- `R1048` (client `C0048`) — eligibility: survey already completed
+- `R1050` (client `C0050`) — eligibility: opted out (sms_opt_out='Y')
+- `R1051` (client `C0051`) — eligibility: opted out (sms_opt_out='Y')
+- `R1176` (client `C0052`) — eligibility: survey already completed
+- `R1053` (client `C0053`) — eligibility: survey already completed
+- `R1054` (client `C0054`) — eligibility: survey already completed
+- `R1055` (client `C0055`) — eligibility: survey already completed
+- `R1056` (client `C0056`) — eligibility: survey already completed
+- `R1057` (client `C0057`) — eligibility: opted out (sms_opt_out='Y')
+- `R1059` (client `C0059`) — eligibility: survey already completed
+- `R1060` (client `C0060`) — eligibility: survey sent 2026-11-29 (less than 3 days ago)
+- `R1061` (client `C0061`) — eligibility: survey already completed
+- `R1062` (client `C0062`) — eligibility: survey already completed
+- `R1063` (client `C0063`) — eligibility: no valid AU mobile: invalid number '491573770'
+- `R1064` (client `C0064`) — eligibility: survey already completed
+- `R1065` (client `C0065`) — eligibility: survey already completed
+- `R1066` (client `C0066`) — eligibility: survey already completed
+- `R1067` (client `C0067`) — eligibility: opted out (sms_opt_out='Yes')
+- `R1068` (client `C0068`) — eligibility: survey already completed
+- `R1069` (client `C0069`) — eligibility: survey already completed
+- `R1073` (client `C0073`) — eligibility: survey already completed; opted out (sms_opt_out='Y')
+- `R1074` (client `C0074`) — eligibility: opted out (sms_opt_out='Y')
+- `R1075` (client `C0075`) — eligibility: survey already completed
+- `R1076` (client `C0076`) — eligibility: survey already completed
+- `R1077` (client `C0077`) — eligibility: opted out (sms_opt_out='Y'); no valid AU mobile: invalid number '491579212'
+- `R1078` (client `C0078`) — eligibility: survey already completed; opted out (sms_opt_out='Y'); survey sent 2026-11-30 (less than 3 days ago)
+- `R1079` (client `C0079`) — eligibility: survey already completed
+- `R1080` (client `C0080`) — eligibility: survey already completed
+- `R1081` (client `C0081`) — eligibility: opted out (sms_opt_out='Y'); survey sent 2026-11-30 (less than 3 days ago)
+- `R1082` (client `C0082`) — eligibility: opted out (sms_opt_out='TRUE')
+- `R1083` (client `C0083`) — eligibility: survey already completed
+- `R1084` (client `C0084`) — eligibility: survey already completed; no valid AU mobile: invalid number '491575254'
+- `R1087` (client `C0087`) — eligibility: survey already completed
+- `R1088` (client `C0088`) — eligibility: survey already completed
+- `R1089` (client `C0089`) — eligibility: survey already completed
+- `R1091` (client `C0091`) — eligibility: survey already completed; no valid AU mobile: invalid number '491570158'
+- `R1093` (client `C0093`) — eligibility: survey already completed
+- `R1094` (client `C0094`) — eligibility: survey already completed
+- `R1095` (client `C0095`) — eligibility: survey already completed
+- `R1096` (client `C0096`) — eligibility: no valid AU mobile: invalid number '(08) 5550 1234'
+- `R1097` (client `C0097`) — eligibility: survey already completed
+- `R1098` (client `C0098`) — eligibility: survey already completed
+- `R1099` (client `C0099`) — eligibility: survey already completed
+- `R1100` (client `C0100`) — eligibility: survey already completed
+- `R1102` (client `C0102`) — eligibility: survey already completed
+- `R1103` (client `C0103`) — eligibility: survey already completed; opted out (sms_opt_out='Y')
+- `R1104` (client `C0104`) — eligibility: survey already completed; no valid AU mobile: invalid number '491578888'; survey sent 2026-11-29 (less than 3 days ago)
+- `R1105` (client `C0105`) — eligibility: survey already completed
+- `R1107` (client `C0107`) — eligibility: survey already completed
+- `R1108` (client `C0108`) — eligibility: survey already completed; no valid AU mobile: invalid number '491570158'
+- `R1109` (client `C0109`) — eligibility: survey already completed
+- `R1110` (client `C0110`) — eligibility: survey already completed
+- `R1112` (client `C0112`) — eligibility: survey already completed
+- `R1113` (client `C0113`) — eligibility: survey already completed
+- `R1114` (client `C0114`) — eligibility: survey already completed
+- `R1116` (client `C0116`) — eligibility: survey already completed
+- `R1117` (client `C0117`) — eligibility: survey already completed
+- `R1118` (client `C0118`) — eligibility: survey already completed
+- `R1119` (client `C0119`) — eligibility: survey already completed; survey sent 2026-11-30 (less than 3 days ago)
+- `R1120` (client `C0120`) — eligibility: no valid AU mobile: empty
+- `R1121` (client `C0121`) — eligibility: survey already completed
+- `R1122` (client `C0122`) — eligibility: survey already completed
+- `R1124` (client `C0124`) — eligibility: SMS sent 2026-11-29 (within 7 days)
+- `R1125` (client `C0125`) — eligibility: survey already completed; no valid AU mobile: invalid number '491570737'
+- `R1126` (client `C0126`) — eligibility: survey already completed
+- `R1127` (client `C0127`) — eligibility: survey sent 2026-11-30 (less than 3 days ago)
+- `R1129` (client `C0129`) — eligibility: survey already completed; survey sent 2026-11-30 (less than 3 days ago)
+- `R1131` (client `C0131`) — eligibility: survey already completed
+- `R1134` (client `C0134`) — eligibility: survey already completed
+- `R1135` (client `C0135`) — eligibility: survey already completed
+- `R1136` (client `C0136`) — eligibility: survey already completed; opted out (sms_opt_out='Y')
+- `R1138` (client `C0138`) — eligibility: no valid AU mobile: invalid number '04915'
+- `R1139` (client `C0139`) — eligibility: survey already completed; opted out (sms_opt_out='Y')
+- `R1140` (client `C0140`) — eligibility: survey already completed; no valid AU mobile: invalid number '491576398'
+- `R1142` (client `C0142`) — eligibility: opted out (sms_opt_out='Y')
+- `R1143` (client `C0143`) — eligibility: survey already completed; no valid AU mobile: invalid number '491570156'
+- `R1144` (client `C0144`) — eligibility: survey already completed
+- `R1145` (client `C0145`) — eligibility: survey already completed; survey sent 2026-11-30 (less than 3 days ago)
+- `R1147` (client `C0147`) — eligibility: survey already completed; opted out (sms_opt_out='Y')
+- `R1148` (client `C0148`) — eligibility: survey already completed
+- `R1154` (client `C0154`) — eligibility: survey already completed
+- `R1155` (client `C0155`) — eligibility: survey already completed
+- `R1156` (client `C0156`) — eligibility: survey already completed
+- `R1157` (client `C0157`) — eligibility: survey already completed
+- `R1160` (client `C0160`) — eligibility: survey already completed
+- `R1161` (client `C0161`) — eligibility: survey already completed
+- `R1162` (client `C0162`) — eligibility: survey already completed
+- `R1163` (client `C0163`) — eligibility: opted out (sms_opt_out='Y')
+- `R1164` (client `C0164`) — eligibility: survey already completed
+- `R1165` (client `C0165`) — eligibility: opted out (sms_opt_out='Y')
+- `R1166` (client `C0166`) — eligibility: survey already completed; survey sent 2026-11-29 (less than 3 days ago)
+- `R1168` (client `C0168`) — eligibility: survey already completed
+- `R1169` (client `C0169`) — eligibility: survey already completed; opted out (sms_opt_out='Y')
+- `R1173` (client `C0173`) — eligibility: survey already completed; opted out (sms_opt_out='Y')
+- `R1174` (client `C0174`) — eligibility: survey already completed; survey sent 2026-11-29 (less than 3 days ago)
+- `R1175` (client `C0175`) — eligibility: survey already completed
+
+
+Total entries: 153

@@ -1,0 +1,26 @@
+response_id,client_id,client_name,region,support_partner,nps_score,csat_score,reason,comment
+R1001,C0001,Graham Russo,North,Ben Archer,0,1,low_nps_and_csat,"Hard to reach anyone, very frustrating."
+R1012,C0012,Judith Singh,South,Leah Morgan,6,1,low_nps_and_csat,"Worker didn't turn up twice, no explanation."
+R1013,C0013,Graham Papadopoulos,South,Sam Okafor,6,1,low_nps_and_csat,Budget statement is confusing.
+R1014,C0014,Heather Lee,South,Sam Okafor,3,2,low_nps_and_csat,Budget statement is confusing.
+R1177,C0020,Desmond Martin,South,Leah Morgan,4,2,low_nps_and_csat,Second response: still waiting on a call back.
+R1023,C0023,Ross Ward,North,Tom Walsh,0,2,low_nps_and_csat,Budget statement is confusing.
+R1033,C0033,Heather Nguyen,South,Grace Liu,2,2,low_nps_and_csat,Nobody called me back about my invoice.
+R1045,C0045,Bruce Nguyen,South,Grace Liu,6,3,low_nps,Nobody called me back about my invoice.
+R1176,C0052,Keith O'Brien,North,Ben Archer,3,2,low_nps_and_csat,Second response: still waiting on a call back.
+R1054,C0054,Trevor Singh,South,Leah Morgan,3,3,low_nps,"Hard to reach anyone, very frustrating."
+R1059,C0059,Heather Nguyen,South,Leah Morgan,2,2,low_nps_and_csat,"Worker didn't turn up twice, no explanation."
+R1089,C0089,Ross Nguyen,South,Leah Morgan,4,2,low_nps_and_csat,"Hard to reach anyone, very frustrating."
+R1099,C0099,Desmond Chen,North,Tom Walsh,6,1,low_nps_and_csat,"Hard to reach anyone, very frustrating."
+R1105,C0105,Shirley Smith,South,Grace Liu,3,1,low_nps_and_csat,Nobody called me back about my invoice.
+R1108,C0108,Heather Taylor,South,Grace Liu,0,2,low_nps_and_csat,"Worker didn't turn up twice, no explanation."
+R1112,C0112,Allan Taylor,South,Sam Okafor,3,4,low_nps,Budget statement is confusing.
+R1125,C0125,Valerie Smith,North,Priya Nair,5,2,low_nps_and_csat,Budget statement is confusing.
+R1126,C0126,Rhonda Singh,North,Ben Archer,5,2,low_nps_and_csat,"Hard to reach anyone, very frustrating."
+R1129,C0129,Colin Nguyen,South,Grace Liu,0,2,low_nps_and_csat,"Hard to reach anyone, very frustrating."
+R1139,C0139,Judith Taylor,North,Ben Archer,1,1,low_nps_and_csat,Budget statement is confusing.
+R1145,C0145,Patricia Lee,North,Priya Nair,0,2,low_nps_and_csat,"Hard to reach anyone, very frustrating."
+R1157,C0157,Colin Murphy,North,Ben Archer,6,3,low_nps,Nobody called me back about my invoice.
+R1162,C0162,Heather Singh,North,Priya Nair,4,2,low_nps_and_csat,Budget statement is confusing.
+R1168,C0168,Joan Harris,North,Tom Walsh,4,1,low_nps_and_csat,Budget statement is confusing.
+R1173,C0173,Joan Chen,South,Sam Okafor,,2,low_csat,Budget statement is confusing.
