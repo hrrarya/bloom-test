@@ -8,6 +8,7 @@ import urllib.request
 from datetime import datetime
 from pathlib import Path
 
+from dotenv import load_dotenv
 from llama_index.core import Settings, SimpleDirectoryReader, StorageContext, VectorStoreIndex, load_index_from_storage
 from llama_index.core.agent.workflow import FunctionAgent
 from llama_index.core.text_splitter import SentenceSplitter
@@ -15,6 +16,7 @@ from llama_index.embeddings.ollama import OllamaEmbedding
 from llama_index.llms.ollama import Ollama
 
 AGENT_DIR = Path(__file__).parent
+load_dotenv(AGENT_DIR / ".env")
 KNOWLEDGE_BASE_PATH = AGENT_DIR / "knowledge.md"
 STORAGE_PATH = AGENT_DIR / "storage"
 CALLBACKS_PATH = AGENT_DIR / "callbacks.json"
@@ -23,8 +25,8 @@ TEST_RESULTS_PATH = AGENT_DIR / "test_results.md"
 
 EMBED_MODEL_NAME = "nomic-embed-text"
 CHAT_MODEL_NAME = os.getenv("CHAT_MODEL_NAME", "qwen2.5:1.5b")
-OLLAMA_BASE_URL = "http://localhost:11434"
-HUBSPOT_API_TOKEN = os.getenv("HUBSPOT_API_TOKEN", "pat-na2-aa53450e-68fb-4823-8835-ce1d88e478d6")
+OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
+HUBSPOT_API_TOKEN = os.getenv("HUBSPOT_API_TOKEN", "")
 
 SYSTEM_PROMPT = """
 You are the chat assistant for Bloom Home Services, a home care company.
