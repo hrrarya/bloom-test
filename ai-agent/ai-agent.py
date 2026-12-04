@@ -31,11 +31,27 @@ def rebuild_index() -> VectorStoreIndex:
     return build_index()
 
 
+def run_agent() -> None:
+    print("Agent mode. Type /quit to exit.\n")
+    while True:
+        message = input("You: ").strip()
+        if not message:
+            continue
+        if message == "/quit":
+            break
+        print(f"output {message}\n")
+
+
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Build the Bloom knowledge base vector index")
+    parser = argparse.ArgumentParser(description="Bloom knowledge base agent")
     parser.add_argument("--build", action="store_true", help="build the vector index from knowledge.md and persist it to storage/")
     parser.add_argument("--rebuild", action="store_true", help="delete existing storage, then build the index from scratch")
+    parser.add_argument("--agent", action="store_true", help="run the interactive agent loop")
     arguments = parser.parse_args()
+
+    if arguments.agent:
+        run_agent()
+        return
 
     if not (arguments.build or arguments.rebuild):
         parser.print_help()
