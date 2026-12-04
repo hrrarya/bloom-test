@@ -50,7 +50,7 @@ add_action( 'init', 'create_table' );
 function bloom_assets() {
 	wp_enqueue_script( 'jquery-cdn', 'https://code.jquery.com/jquery-1.12.4.min.js' );
 	wp_enqueue_style( 'bloom-intake', plugin_dir_url( __FILE__ ) . 'bloom-intake.css' );
-	wp_enqueue_script( 'bloom-intake', plugin_dir_url( __FILE__ ) . 'bloom-intake.js' );
+	// wp_enqueue_script( 'bloom-intake', plugin_dir_url( __FILE__ ) . 'bloom-intake.js' );
 }
 add_action( 'wp_enqueue_scripts', 'bloom_assets' );
 
@@ -61,48 +61,51 @@ add_action( 'wp_enqueue_scripts', 'bloom_assets' );
 
 function bloom_form() {
 	if ( isset( $_GET['sent'] ) ) {
-		echo '<div class="bloom-success">Thanks ' . $_GET['name'] . '! We will call you soon.</div>';
+		echo '<div class="bloom-success">Thanks ' . sanitize_text_field( $_GET['name'] ) . '! We will call you soon.</div>';
 	}
+
+	ob_start();
 	?>
 	<form method="post" class="bloom-form">
-		<label>Full name</label>
+		<label><?php _e( 'Full name', 'bloom-intake' ); ?></label>
 		<input type="text" name="name">
 
-		<label>Email</label>
+		<label><?php _e( 'Email', 'bloom-intake' ); ?></label>
 		<input type="text" name="email">
 
-		<label>Phone</label>
+		<label><?php _e( 'Phone', 'bloom-intake' ); ?></label>
 		<input type="text" name="phone">
 
-		<label>Postcode</label>
+		<label><?php _e( 'Postcode', 'bloom-intake' ); ?></label>
 		<input type="text" name="postcode">
 
-		<label>Funding status</label>
+		<label><?php _e( 'Funding status', 'bloom-intake' ); ?></label>
 		<select name="funding_status">
-			<option>Not yet assessed</option>
-			<option>Assessment booked</option>
-			<option>Approved</option>
+			<option><?php _e( 'Not yet assessed', 'bloom-intake' ); ?></option>
+			<option><?php _e( 'Assessment booked', 'bloom-intake' ); ?></option>
+			<option><?php _e( 'Approved', 'bloom-intake' ); ?></option>
 		</select>
 
 		<!-- TODO: funding type should only show when status = Approved -->
-		<label>Funding type</label>
+		<label><?php _e( 'Funding type', 'bloom-intake' ); ?></label>
 		<select name="funding_type">
-			<option>Support at Home</option>
-			<option>Private</option>
-			<option>Other</option>
+			<option><?php _e( 'Support at Home', 'bloom-intake' ); ?></option>
+			<option><?php _e( 'Private', 'bloom-intake' ); ?></option>
+			<option><?php _e( 'Other', 'bloom-intake' ); ?></option>
 		</select>
 
-		<label>Best time to call</label>
+		<label><?php _e( 'Best time to call', 'bloom-intake' ); ?></label>
 		<select name="call_time">
-			<option>Morning</option>
-			<option>Afternoon</option>
+			<option><?php _e( 'Morning', 'bloom-intake' ); ?></option>
+			<option><?php _e( 'Afternoon', 'bloom-intake' ); ?></option>
 		</select>
 
-		<input type="checkbox" name="consent"> I agree to be contacted
+		<input type="checkbox" name="consent"> <?php _e( 'I agree to be contacted', 'bloom-intake' ); ?>
 
-		<input type="submit" name="bloom_submit" value="Send">
+		<input type="submit" name="bloom_submit" value="<?php _e( 'Send', 'bloom-intake' ); ?>">
 	</form>
 	<?php
+	return ob_get_clean();
 }
 add_shortcode( 'bloom_intake', 'bloom_form' );
 
