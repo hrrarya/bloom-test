@@ -11,3 +11,4 @@
 - Fixed: PHPCS issues | regarding sanitization user input, output escaping
 - Fixed: PHPCS issues | replace raw mysql query with prepared query
 - Fixed: Nonce verification in form and client action.
+- Improvement: Funding status has to be 'Approved' in order to display Funding type field in the form.

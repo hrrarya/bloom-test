@@ -77,6 +77,7 @@ add_action( 'plugins_loaded', 'upgrade_tasks' );
 
 function bloom_assets() {
 	wp_register_style( 'bloom-intake', plugin_dir_url( __FILE__ ) . 'bloom-intake.css', array(), BLOOM_INTAKE_VERSION );
+	wp_register_script( 'bloom-intake', plugin_dir_url( __FILE__ ) . 'bloom-intake.js', array(), BLOOM_INTAKE_VERSION, true );
 }
 add_action( 'wp_enqueue_scripts', 'bloom_assets' );
 
@@ -88,6 +89,7 @@ add_action( 'wp_enqueue_scripts', 'bloom_assets' );
 
 function bloom_form() {
 	wp_enqueue_style( 'bloom-intake' );
+	wp_enqueue_script( 'bloom-intake' );
 	$sent_nonce = isset( $_GET['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ) : '';
 	if ( isset( $_GET['sent'] ) && wp_verify_nonce( $sent_nonce, 'bloom_intake_sent' ) ) {
 		$name = isset( $_GET['name'] ) ? sanitize_text_field( wp_unslash( $_GET['name'] ) ) : '';
@@ -115,19 +117,20 @@ function bloom_form() {
 		<input type="text" name="postcode">
 
 		<label><?php esc_html_e( 'Funding status', 'bloom-intake' ); ?></label>
-		<select name="funding_status">
+		<select name="funding_status" id="funding_status">
 			<option><?php esc_html_e( 'Not yet assessed', 'bloom-intake' ); ?></option>
 			<option><?php esc_html_e( 'Assessment booked', 'bloom-intake' ); ?></option>
 			<option><?php esc_html_e( 'Approved', 'bloom-intake' ); ?></option>
 		</select>
 
-		<!-- TODO: funding type should only show when status = Approved -->
-		<label><?php esc_html_e( 'Funding type', 'bloom-intake' ); ?></label>
-		<select name="funding_type">
-			<option><?php esc_html_e( 'Support at Home', 'bloom-intake' ); ?></option>
-			<option><?php esc_html_e( 'Private', 'bloom-intake' ); ?></option>
-			<option><?php esc_html_e( 'Other', 'bloom-intake' ); ?></option>
-		</select>
+		<div id="bloom-funding-type-field">
+			<label><?php esc_html_e( 'Funding type', 'bloom-intake' ); ?></label>
+			<select name="funding_type">
+				<option><?php esc_html_e( 'Support at Home', 'bloom-intake' ); ?></option>
+				<option><?php esc_html_e( 'Private', 'bloom-intake' ); ?></option>
+				<option><?php esc_html_e( 'Other', 'bloom-intake' ); ?></option>
+			</select>
+		</div>
 
 		<label><?php esc_html_e( 'Best time to call', 'bloom-intake' ); ?></label>
 		<select name="call_time">
@@ -169,7 +172,11 @@ function handle_form() {
 		'phone'          => isset( $_POST['phone'] ) ? sanitize_text_field( wp_unslash( $_POST['phone'] ) ) : '',
 		'postcode'       => isset( $_POST['postcode'] ) ? sanitize_text_field( wp_unslash( $_POST['postcode'] ) ) : '',
 		'funding_status' => isset( $_POST['funding_status'] ) ? sanitize_text_field( wp_unslash( $_POST['funding_status'] ) ) : '',
-		'funding_type'   => isset( $_POST['funding_type'] ) ? sanitize_text_field( wp_unslash( $_POST['funding_type'] ) ) : '',
+		'funding_type'   => ( isset( $_POST['funding_status'] ) &&
+								'Approved' === sanitize_text_field( wp_unslash( $_POST['funding_status'] ) ) &&
+								isset( $_POST['funding_type'] ) ) ?
+								sanitize_text_field( wp_unslash( $_POST['funding_type'] ) ) :
+								'',
 		'call_time'      => isset( $_POST['call_time'] ) ? sanitize_text_field( wp_unslash( $_POST['call_time'] ) ) : '',
 		'crm_synced'     => 0,
 	);
