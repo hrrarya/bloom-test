@@ -7,3 +7,4 @@
 - Fixed: Phone numbers look wrong | replaced phone column type int to varchar in db
 - Improvement: Remove unused jQuery cdn and used stylesheet when shortcode present in page
 - Fixed: Emails stopped after installing SMTP plugin | using wp_mail() instead of mail()
+- Improvement: Two step data saveing process, retry unset enquiries using wp cron. 

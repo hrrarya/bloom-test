@@ -34,6 +34,7 @@ function create_table() {
 		funding_status varchar(50),
 		funding_type varchar(50),
 		call_time varchar(50),
+		crm_synced tinyint(1) NOT NULL DEFAULT 0,
 		created_at datetime DEFAULT CURRENT_TIMESTAMP,
 		PRIMARY KEY  (id)
 	);";
@@ -51,6 +52,12 @@ function db_migration_task() {
 
 	if ( $col && false !== strpos( strtolower( $col->Type ), 'int' ) ) {
 		$wpdb->query( "ALTER TABLE $table MODIFY phone varchar(30) NOT NULL" );
+	}
+
+	$col = $wpdb->get_row( "SHOW COLUMNS FROM $table LIKE 'crm_synced'" );
+
+	if ( ! $col ) {
+		$wpdb->query( "ALTER TABLE $table ADD COLUMN crm_synced tinyint(1) NOT NULL DEFAULT 0 AFTER call_time" );
 	}
 }
 
@@ -137,7 +144,7 @@ add_shortcode( 'bloom_intake', 'bloom_form' );
  * ---------------------------------------------------------------------- */
 
 function handle_form() {
-	global $wpdb, $hubspot_token;
+	global $wpdb;
 
 	if ( ! isset( $_POST['bloom_submit'] ) ) {
 		return;
@@ -145,14 +152,53 @@ function handle_form() {
 
 	$table = $wpdb->prefix . 'bloom_enquiries';
 
-	$wpdb->query(
-		"INSERT INTO $table (name, email, phone, postcode, funding_status, funding_type, call_time)
-		 VALUES ('" . $_POST['name'] . "', '" . $_POST['email'] . "', '" . $_POST['phone'] . "',
-		 '" . $_POST['postcode'] . "', '" . $_POST['funding_status'] . "', '" . $_POST['funding_type'] . "',
-		 '" . $_POST['call_time'] . "')"
+	$data = array(
+		'name'           => sanitize_text_field( wp_unslash( $_POST['name'] ) ),
+		'email'          => sanitize_email( wp_unslash( $_POST['email'] ) ),
+		'phone'          => sanitize_text_field( wp_unslash( $_POST['phone'] ) ),
+		'postcode'       => sanitize_text_field( wp_unslash( $_POST['postcode'] ) ),
+		'funding_status' => sanitize_text_field( wp_unslash( $_POST['funding_status'] ) ),
+		'funding_type'   => sanitize_text_field( wp_unslash( $_POST['funding_type'] ) ),
+		'call_time'      => sanitize_text_field( wp_unslash( $_POST['call_time'] ) ),
+		'crm_synced'     => 0,
 	);
 
-	// Send to HubSpot
+	$wpdb->insert( $table, $data );
+	$enquiry_id = $wpdb->insert_id;
+
+	// Sync to HubSpot asynchronously
+	wp_schedule_single_event( time() + MINUTE_IN_SECONDS, 'bloom_crm_sync_single', array( $enquiry_id ) );
+
+	// Notify the team
+	wp_mail( BLOOM_NOTIFY_EMAIL, 'New enquiry', 'New enquiry from ' . $data['name'] );
+
+	wp_safe_redirect( add_query_arg( array( 'sent' => 1, 'name' => $data['name'] ), esc_url_raw( wp_get_referer() ) ) );
+	exit;
+}
+add_action( 'init', 'handle_form' );
+
+
+/* -------------------------------------------------------------------------
+ * HubSpot sync (async via WP-Cron)
+ * ---------------------------------------------------------------------- */
+
+function bloom_schedule_cron() {
+	if ( ! wp_next_scheduled( 'bloom_crm_retry_cron' ) ) {
+		wp_schedule_event( time(), 'hourly', 'bloom_crm_retry_cron' );
+	}
+}
+add_action( 'plugins_loaded', 'bloom_schedule_cron' );
+
+function bloom_sync_enquiry_to_hubspot( $enquiry_id ) {
+	global $wpdb, $hubspot_token;
+	$table = $wpdb->prefix . 'bloom_enquiries';
+
+	$row = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM $table WHERE id = %d AND crm_synced = 0", $enquiry_id ) );
+
+	if ( ! $row ) {
+		return;
+	}
+
 	$response = wp_remote_post(
 		'https://api.hubapi.com/crm/v3/objects/contacts',
 		array(
@@ -164,26 +210,35 @@ function handle_form() {
 			'body'    => json_encode(
 				array(
 					'properties' => array(
-						'email'     => $_POST['email'],
-						'firstname' => $_POST['name'],
-						'phone'     => $_POST['phone'],
+						'email'     => $row->email,
+						'firstname' => $row->name,
+						'phone'     => $row->phone,
 					),
 				)
 			),
 		)
 	);
 
-	if ( wp_remote_retrieve_response_code( $response ) != 201 ) {
-		wp_die( 'Something went wrong. HubSpot error: ' . wp_remote_retrieve_body( $response ) );
+	if ( 201 === wp_remote_retrieve_response_code( $response ) ) {
+		$wpdb->update( $table, array( 'crm_synced' => 1 ), array( 'id' => $enquiry_id ) );
+	} else {
+		// Sync failed
+		error_log( 'Bloom Intake: HubSpot sync failed for enquiry #' . $enquiry_id . ' — ' . wp_remote_retrieve_body( $response ) );
 	}
-
-	// Notify the team
-	wp_mail( BLOOM_NOTIFY_EMAIL, 'New enquiry', 'New enquiry from ' . $_POST['name'] );
-
-	header( 'Location: ' . $_SERVER['HTTP_REFERER'] . '?sent=1&name=' . $_POST['name'] );
-	exit;
 }
-add_action( 'init', 'handle_form' );
+add_action( 'bloom_crm_sync_single', 'bloom_sync_enquiry_to_hubspot', 10, 1 );
+
+function bloom_retry_pending_sync() {
+	global $wpdb;
+	$table = $wpdb->prefix . 'bloom_enquiries';
+
+	$ids = $wpdb->get_col( "SELECT id FROM $table WHERE crm_synced = 0 ORDER BY id ASC LIMIT 50" );
+
+	foreach ( $ids as $id ) {
+		bloom_sync_enquiry_to_hubspot( (int) $id );
+	}
+}
+add_action( 'bloom_crm_retry_cron', 'bloom_retry_pending_sync' );
 
 
 /* -------------------------------------------------------------------------
