@@ -17,7 +17,8 @@ define( 'BLOOM_NOTIFY_EMAIL', get_option( 'bif_notify_email', '' ) );
 define( 'BLOOM_INTAKE_VERSION', '1.0.1' );
 
 
-/* -------------------------------------------------------------------------
+/*
+-------------------------------------------------------------------------
  * Database table
  * ---------------------------------------------------------------------- */
 
@@ -62,14 +63,15 @@ function db_migration_task() {
 }
 
 function upgrade_tasks() {
-	if( version_compare( '1.0.0', BLOOM_INTAKE_VERSION ) < 0 ) {
+	if ( version_compare( '1.0.0', BLOOM_INTAKE_VERSION ) < 0 ) {
 		db_migration_task();
 	}
 }
 add_action( 'plugins_loaded', 'upgrade_tasks' );
 
 
-/* -------------------------------------------------------------------------
+/*
+-------------------------------------------------------------------------
  * Assets
  * ---------------------------------------------------------------------- */
 
@@ -79,7 +81,8 @@ function bloom_assets() {
 add_action( 'wp_enqueue_scripts', 'bloom_assets' );
 
 
-/* -------------------------------------------------------------------------
+/*
+-------------------------------------------------------------------------
  * Shortcode: [bloom_intake]
  * ---------------------------------------------------------------------- */
 
@@ -88,7 +91,7 @@ function bloom_form() {
 	if ( isset( $_GET['sent'] ) ) {
 		?>
 			<div class="bloom-success">
-				<?php _e( 'Thanks', 'bloom-intake' ) ?> <?php echo sanitize_text_field( $_GET['name'] ); ?>! <?php _e( 'We will call you soon.', 'bloom-intake' ) ?>
+				<?php _e( 'Thanks', 'bloom-intake' ); ?> <?php echo sanitize_text_field( $_GET['name'] ); ?>! <?php _e( 'We will call you soon.', 'bloom-intake' ); ?>
 			</div>
 		<?php
 	}
@@ -139,7 +142,8 @@ function bloom_form() {
 add_shortcode( 'bloom_intake', 'bloom_form' );
 
 
-/* -------------------------------------------------------------------------
+/*
+-------------------------------------------------------------------------
  * Handle submission
  * ---------------------------------------------------------------------- */
 
@@ -172,13 +176,22 @@ function handle_form() {
 	// Notify the team
 	wp_mail( BLOOM_NOTIFY_EMAIL, 'New enquiry', 'New enquiry from ' . $data['name'] );
 
-	wp_safe_redirect( add_query_arg( array( 'sent' => 1, 'name' => $data['name'] ), esc_url_raw( wp_get_referer() ) ) );
+	wp_safe_redirect(
+		add_query_arg(
+			array(
+				'sent' => 1,
+				'name' => $data['name'],
+			),
+			esc_url_raw( wp_get_referer() )
+		)
+	);
 	exit;
 }
 add_action( 'init', 'handle_form' );
 
 
-/* -------------------------------------------------------------------------
+/*
+-------------------------------------------------------------------------
  * HubSpot sync (async via WP-Cron)
  * ---------------------------------------------------------------------- */
 
@@ -241,7 +254,8 @@ function bloom_retry_pending_sync() {
 add_action( 'bloom_crm_retry_cron', 'bloom_retry_pending_sync' );
 
 
-/* -------------------------------------------------------------------------
+/*
+-------------------------------------------------------------------------
  * Admin page: list enquiries
  * ---------------------------------------------------------------------- */
 
@@ -287,7 +301,7 @@ function bloom_admin_page() {
 
 	$search = isset( $_GET['s'] ) ? $_GET['s'] : '';
 	$rows   = $wpdb->get_results( "SELECT * FROM $table WHERE name LIKE '%$search%' ORDER BY id DESC" );
-	
+
 	?>
 	<div class="wrap">
 		<h1><?php echo __( 'Enquiries', 'bloom-intake' ); ?></h1>
@@ -320,7 +334,8 @@ function bloom_admin_page() {
 }
 
 
-/* -------------------------------------------------------------------------
+/*
+-------------------------------------------------------------------------
  * CSV export
  * ---------------------------------------------------------------------- */
 
