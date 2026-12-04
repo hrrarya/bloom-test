@@ -31,31 +31,42 @@
 			button.disabled = true;
 		}
 
-		fetch( window.bloomIntake.ajaxUrl, {
-			method: 'POST',
-			body: data,
-			credentials: 'same-origin'
-		} )
-			.then( function ( response ) {
-				return response.json();
-			} )
-			.then( function ( result ) {
-				if ( result && result.success) {
-					showMessage( result.data.message, 'success' );
-					form.reset();
-					toggleFundingType();
-				} else {
-					showMessage( ( result && result.data && result.data.message ) || window.bloomIntake.errorMessage, 'error' );
+		fetch(
+			window.bloomIntake.ajaxUrl,
+			{
+				method: 'POST',
+				body: data,
+				credentials: 'same-origin'
+			}
+		)
+			.then(
+				function ( response ) {
+					return response.json();
 				}
-			} )
-			.catch( function () {
-				showMessage( window.bloomIntake.errorMessage, 'error' );
-			} )
-			.finally( function () {
-				if ( button) {
-					button.disabled = false;
+			)
+			.then(
+				function ( result ) {
+					if ( result && result.success) {
+							showMessage( result.data.message, 'success' );
+							form.reset();
+							toggleFundingType();
+					} else {
+						showMessage( ( result && result.data && result.data.message ) || window.bloomIntake.errorMessage, 'error' );
+					}
 				}
-			} );
+			)
+			.catch(
+				function () {
+					showMessage( window.bloomIntake.errorMessage, 'error' );
+				}
+			)
+			.finally(
+				function () {
+					if ( button) {
+							button.disabled = false;
+					}
+				}
+			);
 	}
 
 	if ( form) {
