@@ -435,7 +435,7 @@ if ( ! function_exists( 'bif_settings_page' ) ) {
 				update_option( 'bif_notify_email', $bif_notify_email );
 			}
 
-			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html_e( 'Settings saved.', 'bloom-intake' ) . '</p></div>';
+			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Settings saved.', 'bloom-intake' ) . '</p></div>';
 		}
 		?>
 		<div class="wrap">
